@@ -1,8 +1,8 @@
 # CDAB Service ⚡️
 
-* ▶️ [The CDAB Service (this page)](#Home)
-* ⏬ [QoE indicators](Quality-Of-Experience)
-* ⏬ [Compute QoE indicators](Compute-QoE-Indicators)
+* [The CDAB Service (this page)](#Home)
+* [QoE indicators](https://github.com/esa-cdab/cdab-service/wiki/QoE-Indicators-Description)
+* [Compute QoE indicators](https://github.com/esa-cdab/cdab-service/wiki/Compute-QoE-Indicators)
   
 # The Copernicus Sentinels Data Access Benchmark Service
 
