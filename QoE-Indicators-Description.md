@@ -17,7 +17,7 @@ The above indicators are automatically computed: for each functionality, dedicat
 A hierarchical computation was developed that progressively refines and combines the obtained results, based on the following principles:
 * For most of the metrics MX, we derive a statistic representation of the percentage of users that are satisfied, tolerating or dissatisfied with the service. We do so though a so-called application performance index (or APDEX) that is closer to the user perception with respect to the engineering result.
 * The APDEX, which was defined from [Apdex Users Group](https://www.apdex.org/), leverages on the distinction of three performance zones (i.e. Satisfied, Tolerating and Frustrated) and weighs the number of times the user experience falls in one of these zones (with weights of 1, 0.5 and 0 respectively) over the totality of the relevant test counts. In an automatic performance evaluation system, like ours, the Tolerating Counts are the values of the Metric that are considered acceptable, whereas the Satisfied Counts are the values of the Metric that are considered more than acceptable.
-![alt text](../images/apdexUnderstanding.png?raw=true "Apdex")
+![alt text](/images/apdexUnderstanding.png?raw=true "Apdex")
 * By definition, the APDEX values fall between 0 and 1 and are proportional to the user satisfaction levels (i.e. APDEX=0 means that no user is satisfied while APDEX=1 indicates that all user samples were in the satisfied zone)
 * Some metric values are already returned as a percentage (for example for Q1 computation), so in this case no APDEX is computed, but the current value (also ranging from 0 to 1 as the apdex score) is considered.
 * In order to have a stable reference for the quality assessment of the target sites from the European perspective, the APDEXES relevant to the QoEs Q2, Q3, Q4, Q5 are computed only from a limited set of test sites located in Europe that constitute Europeâ€™s Reference Test Sites and over the reporting period.
@@ -33,7 +33,7 @@ Also if the results of a few [Test Scenario runs](https://github.com/esa-cdab/cd
 
 The following figure illustrates the above concept:
 
-![alt text](../images/qoeClassification.png?raw=true "QoE Classification")
+![alt text](/images/qoeClassification.png?raw=true "QoE Classification")
 
 Further details on specific QoE indicators and computation sample are described [**here**](Compute-QoE-Indicators).
 
