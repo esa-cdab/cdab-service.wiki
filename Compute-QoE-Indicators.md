@@ -30,7 +30,7 @@ To compute the **Copernicus Collections Richness** indicator the following param
 * The **data availability latency** (hours), providing a measure of how quickly the reference collections relevant data are available at the target site with respect to the reference site. This is computed as the average latency of the availability as compared to the date of publication on the reference site.
 * The consistency with the public **data offer** (%), which is a measure of the extent to which the public advertisement on data collections made by the target site is actually honoured. This is measured as the dataCoverage parameter above but limited to the subsets of the reference collections that are equivalent to the ones of the target siteâ€™s public data offer (i.e. same timespan, same geographic coverage and same product types)
 
-The calculations are performed at the level of the single product type and then averaged at mission level. The final scores are computed as the averaged of the values obtained from the single missions.
+The calculations are performed at the level of the single product type and then averaged at mission level. The final scores are computed as the average of the values obtained from the single missions.
 
 The following Test Scenarios needs to be run in order to compute the Q1 indicator:
 
@@ -196,6 +196,9 @@ QoE | Test Cases | Metric | uom | better | satisfaction |frustration | weigth
 ----|------------|--------|-----|--------|--------------|------------|-------
 Q41_score | TC304 | offlineDataAvailabilityLatency  | seconds | low  | 3600    | 86400   | -
 Q41_score | TC804 | dataCoverageOnline | %      | low  | -    | -       | -
+
+The calculations for dataCoverageOnline is performed at the level of the single product type and then averaged at mission level.
+The final value is computed as the average of the values obtained from the single missions.
 
 * Compute the apdex value for all the above metrics according to the frustration and satisaction thresholds defined above and the method described in [QoE Indicators Description](QoE-Indicators-Description).
 
