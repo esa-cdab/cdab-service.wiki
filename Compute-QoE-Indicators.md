@@ -17,6 +17,7 @@ The QoE value is classified with the following convention:
 * D: value > 10 and <= 40
 * E: value > 0  and <= 10
 
+
 ## Q1 Copernicus Collections Richness
 
 This question addresses the richness of given Copernicus data collections (taken as the reference collections) offered by a given target site.
@@ -28,6 +29,8 @@ To compute the **Copernicus Collections Richness** indicator the following param
 * The **catalogue coverage** (%), providing a measure of the completeness of the reference collections indexed in the catalogue of the target site. This is computed as the ratio between the number of the reference collections relevant items in the catalogue of the target site and corresponding number at the reference site.
 * The **data availability latency** (hours), providing a measure of how quickly the reference collections relevant data are available at the target site with respect to the reference site. This is computed as the average latency of the availability as compared to the date of publication on the reference site.
 * The consistency with the public **data offer** (%), which is a measure of the extent to which the public advertisement on data collections made by the target site is actually honoured. This is measured as the dataCoverage parameter above but limited to the subsets of the reference collections that are equivalent to the ones of the target siteâ€™s public data offer (i.e. same timespan, same geographic coverage and same product types)
+
+The calculations are performed at the level of the single product type and then averaged at mission level. The final scores are computed as the averaged of the values obtained from the single missions.
 
 The following Test Scenarios needs to be run in order to compute the Q1 indicator:
 
@@ -56,8 +59,8 @@ For example in case of **scihub** target, after the computaton you will end up t
 Target Site | Apdex/Metric | weigth | Apdex/Metric Value | Satisfied Counts | Tolerating Counts | Total Counts
 ------------|--------------|--------|--------------------|------------------|-------------------|-------------
 scihub | apdex_avgDataAvailabilityLatency | 0.15 | 1.000 | 15 | 0 | 15
-scihub | catalogueCoverage	              | 0.15 | 1.000 | 20 | 0 | 20
-scihub | dataCoverage	                  | 0.50 | 1.001 | 20 | 0 | 20
+scihub | catalogueCoverage	              | 0.15 | 1.000 | -  | - | 20
+scihub | dataCoverage	                  | 0.50 | 1.001 | -  | - | 20
 scihub | apdex_dataOfferConsistency	      | 0.20 | 1.000 | 15 | 0 | 15
 
 the Q1 value for scihub will be the weigthed average of such schema leading to 1 => 100 % (A)
@@ -96,11 +99,11 @@ For example in case of **scihub** target, after the computaton you will end up t
 
 Target Site | Apdex/Metric | weigth | Apdex/Metric Value | Satisfied Counts | Tolerating Counts | Total Counts
 ------------|--------------|--------|--------------------|------------------|-------------------|-------------
-scihub | apdex_avgResponseTime | 0.40 | 0.601 | 33  | 124 | 158
-scihub | apdex_errorRate       | 0.40 | 1.000 | 158 |   0 | 158
-scihub | apdex_peakResponseTime| 0.20 | 0.753 | 80  |  78 | 158
+scihub | apdex_avgResponseTime | 0.40 | 0.82 | 425 | 226 | 653
+scihub | apdex_peakResponseTime| 0.20 | 0.96 | 607 |  44 | 653
+scihub | apdex_errorRate       | 0.40 | 1.00 | 653 |   0 | 653
 
-the Q2 value for scihub will be the weigthed average of such schema leading to 0.79 => 79 % (B)
+the Q2 value for scihub will be the weigthed average of such schema leading to 0.92 => 92 % (A)
 
 
 ## Q3 Discovery
@@ -125,15 +128,16 @@ TS01 | Simple data search and single download | TC101 -> TC201 -> TC301
 TS02 | Complex data search and bulk download | TC202 -> TC302
 TS03 | Systematic periodic data search and related remote data download | TC203 -> TC303
 TS04 | Offline data download | TC204 -> TC304
+TS09 | Simple search and download of data by GUI | TC209 -> TC309
 
 then from the [Test Results](https://github.com/esa-cdab/cdab-testsuite/wiki/Test-Results-Description) file extract the following metrics:
 
 QoE | Test Cases | Metric | uom | better | satisfaction |frustration | weigth
 ----|------------|--------|-----|--------|--------------|------------|-------
-Q3 | TC201,TC202,TC203,TC204 | avgResponseTime  | ms | low |  5000 | 20000 | 0.30
-Q3 | TC201,TC202,TC203,TC204 | peakResponseTime | ms | low | 10000 | 40000 | 0.10
-Q3 | TC201,TC202,TC203,TC204 | errorRate        | %  | low |     1 |    10 | 0.30
-Q3 | TC201,TC202,TC203,TC204 | resultsErrorRate | %  | low |     1 |    30 | 0.30
+Q3 | TC201,TC202,TC203,TC204,TC209 | avgResponseTime  | ms | low |  5000 | 20000 | 0.30
+Q3 | TC201,TC202,TC203,TC204,TC209 | peakResponseTime | ms | low | 10000 | 40000 | 0.10
+Q3 | TC201,TC202,TC203,TC204,TC209 | errorRate        | %  | low |     1 |    10 | 0.30
+Q3 | TC201,TC202,TC203,TC204 	   | resultsErrorRate | %  | low |     1 |    30 | 0.30
 
 * Compute the apdex value for all the above metrics according to the frustration and satisaction thresholds defined above and the method described in [QoE Indicators Description](QoE-Indicators-Description).
 
@@ -141,12 +145,12 @@ For example in case of **scihub** target, after the computaton you will end up t
 
 Target Site | Apdex/Metric | weigth | Apdex/Metric Value | Satisfied Counts | Tolerating Counts | Total Counts
 ------------|--------------|--------|--------------------|------------------|-------------------|-------------
-scihub | apdex_avgResponseTime  | 0.30 | 0.474 | 128 | 57   | 330
-scihub | apdex_errorRate        | 0.30 | 0.620 | 204 | 35   | 357
-scihub | apdex_peakResponseTime | 0.10 | 0.509 | 147 | 42   | 330
-scihub | apdex_resultsErrorRate | 0.30 | 0.805 | 214 | 102  | 329
+scihub | apdex_avgResponseTime  | 0.30 | 0.81 | 757  | 174 | 1048
+scihub | apdex_peakResponseTime | 0.10 | 0.83 | 770  | 204 | 1048
+scihub | apdex_errorRate        | 0.30 | 0.96 | 1007 | 0   | 1048
+scihub | apdex_resultsErrorRate | 0.30 | 0.92 | 907  | 122 | 1048
 
-the Q3 value for scihub will be the weigthed average of such schema leading to 0.62 => 62 % (B)
+the Q3 value for scihub will be the weigthed average of such schema leading to 0.89 => 89 % (B)
 
 
 ## Q4 Download
@@ -160,7 +164,9 @@ To compute the **Download** indicator the following parameters are taken into ac
 * The time needed for the site to respond to the user request (both **average and peak response times** are taken into account); and
 * The associated **error rates** (i.e. when the site is not responding at all)
 * The **throughput**, i.e. the speed at which data are being downloaded, computed as the ratio between the time it takes to download a file and its size
-* The additional **offline availability latency** due to the fact that a product is stored off-line (where foreseen)
+* The **Q41_score** as apdex_offlineDataAvailabilityLatency + ( 1 - apdex_offlineDataAvailabilityLatency) * dataCoverageOnline, where:
+  * The additional offline availability latency due to the fact that a product is stored off-line (where foreseen)
+  * The data coverage online (%), providing a measure of the completeness of the reference data collections hosted on a given target site (only online data)
 
 The following Test Scenarios needs to be run in order to compute the Q4 indicator:
 
@@ -172,16 +178,24 @@ TS01 | Simple data search and single download | TC101 -> TC201 -> TC301
 TS02 | Complex data search and bulk download | TC202 -> TC302
 TS03 | Systematic periodic data search and related remote data download | TC203 -> TC303
 TS04 | Offline data download | TC204 -> TC304
+TS09 | Simple search and download of data by GUI | TC209 -> TC309
 
 then from the [Test Results](https://github.com/esa-cdab/cdab-testsuite/wiki/Test-Results-Description) file extract the following metrics:
 
 QoE | Test Cases | Metric | uom | better | satisfaction |frustration | weigth
 ----|------------|--------|-----|--------|--------------|------------|-------
-Q4 | TC301,TC302,TC303 | avgResponseTime     | ms           | low  | 500     | 2000    | 0.10
-Q4 | TC301,TC302,TC303 | peakResponseTime    | ms           | low  | 1000    | 4000    | 0.05
-Q4 | TC301,TC302,TC303 | errorRate           | %            | low  | 1       | 10      | 0.20
-Q4 | TC301,TC302,TC303 | throughput          | bytes/second | high | 8000000 | 1000000 | 0.50
-Q4 | TC304 | offlineDataAvailabilityLatency  | seconds      | low  | 3600    | 86400   | 0.15
+Q4 | TC301,TC302,TC303,TC309 | avgResponseTime     | ms           | low  | 500     | 2000    | 0.10
+Q4 | TC301,TC302,TC303,TC309 | peakResponseTime    | ms           | low  | 1000    | 4000    | 0.05
+Q4 | TC301,TC302,TC303,TC309 | errorRate           | %            | low  | 1       | 10      | 0.20
+Q4 | TC301,TC302,TC303,TC309 | throughput          | bytes/second | high | 8000000 | 1000000 | 0.50
+Q4 | TC304,TC804 	   		 | Q41_score           | %      	  | low  | -       | -       | 0.15
+
+and Q41_score is computed according to the above formula and the following metrics:
+
+QoE | Test Cases | Metric | uom | better | satisfaction |frustration | weigth
+----|------------|--------|-----|--------|--------------|------------|-------
+Q41_score | TC304 | offlineDataAvailabilityLatency  | seconds | low  | 3600    | 86400   | -
+Q41_score | TC804 | dataCoverageOnline | %      | low  | -    | -       | -
 
 * Compute the apdex value for all the above metrics according to the frustration and satisaction thresholds defined above and the method described in [QoE Indicators Description](QoE-Indicators-Description).
 
@@ -189,13 +203,13 @@ For example in case of **scihub** target, after the computaton you will end up t
 
 Target Site | Apdex/Metric | weigth | Apdex/Metric Value | Satisfied Counts | Tolerating Counts | Total Counts
 ------------|--------------|--------|--------------------|------------------|-------------------|-------------
-scihub | apdex_avgResponseTime                 | 0.10 |0.964 | 271 | 19  | 291
-scihub | apdex_errorRate                       | 0.20 |1.000 | 291 | 0   | 291
-scihub | apdex_offlineDataAvailabilityLatency  | 0.15 |0.700 | 15  | 12  | 30
-scihub | apdex_peakResponseTime                | 0.05 |0.995 | 288 | 3   | 291
-scihub | apdex_throughput                      | 0.50 |0.713 | 146 | 123 | 291
+scihub | apdex_avgResponseTime  | 0.10 | 0.90 | 863  | 151 | 1048
+scihub | apdex_peakResponseTime | 0.05 | 0.95 | 966  | 60  | 1048
+scihub | apdex_errorRate        | 0.20 | 1.00 | 1045 | 0   | 1048
+scihub | apdex_throughput       | 0.50 | 0.66 | 446  | 485 | 1048
+scihub | Q41_score  			| 0.15 | 0.92 | -    | -   | -
 
-the Q4 value for scihub will be the weigthed average of such schema leading to 0.81 => 81 % (B)
+the Q4 value for scihub will be the weigthed average of such schema leading to 0.80 => 80 % (B)
 
 
 ## Q5 Cloud Computing
@@ -252,9 +266,9 @@ For example in case of **onda** target, after the computaton you will end up to 
 
 Target Site | Apdex/Metric | weigth | Apdex/Metric Value | Satisfied Counts | Tolerating Counts | Total Counts
 ------------|--------------|--------|--------------------|------------------|-------------------|-------------
-onda | apdex_avgProvisioningLatency | 0.10 | 0.716 | 87  | 98  | 190
-onda | cost_score                   | 0.10 | 0.623 | -   | -   | 190
-onda | Q53_score                    | 0.40 | 0.772 | -   | -   | 506
-onda | Q54_score                    | 0.40 | 0.869 | -   | -   | 508
+onda | apdex_avgProvisioningLatency | 0.10 | 0.86 | 327 | 76 | 423
+onda | cost_score                   | 0.10 | 0.91 | - | - | 423
+onda | Q53_score                    | 0.40 | 0.85 | 974 | 155 | 1255
+onda | Q54_score                    | 0.40 | 0.80 | 837 | 340 | 1260
 
-the Q5 value for onda will be the weigthed average of such schema leading to 0.79 => 79 % (B)
+the Q5 value for onda will be the weigthed average of such schema leading to 0.84 => 84 % (B)
