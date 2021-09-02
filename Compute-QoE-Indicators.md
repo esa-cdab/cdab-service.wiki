@@ -43,7 +43,7 @@ TS06 | Data Latency Analysis  | TC601 -> TC602
 
 then from the [Test Results](https://github.com/esa-cdab/cdab-testsuite/wiki/Test-Results-Description) file extract the following metrics:
 
-QoE | Test Cases | Metric | uom | better | satisfaction |frustration | weigth
+QoE | Test Cases | Metric | uom | better | satisfaction |frustration | weight
 ----|------------|--------|-----|--------|--------------|------------|-------
 Q1 | TC502 | dataCoverage |	% | high | - | - | 0.50
 Q1 | TC501 | catalogueCoverage | % | high | - | - | 0.15
@@ -56,14 +56,14 @@ those metrics are stored as array split by collection (dataCollectionDivision):
 
 For example in case of **scihub** target, after the computaton you will end up to a partial output like the following table:
 
-Target Site | Apdex/Metric | weigth | Apdex/Metric Value | Satisfied Counts | Tolerating Counts | Total Counts
+Target Site | Apdex/Metric | weight | Apdex/Metric Value | Satisfied Counts | Tolerating Counts | Total Counts
 ------------|--------------|--------|--------------------|------------------|-------------------|-------------
 scihub | apdex_avgDataAvailabilityLatency | 0.15 | 1.000 | 15 | 0 | 15
 scihub | catalogueCoverage	              | 0.15 | 1.000 | -  | - | 20
 scihub | dataCoverage	                  | 0.50 | 1.001 | -  | - | 20
 scihub | apdex_dataOfferConsistency	      | 0.20 | 1.000 | 15 | 0 | 15
 
-the Q1 value for scihub will be the weigthed average of such schema leading to 1 => 100 % (A)
+the Q1 value for scihub will be the weighted average of such schema leading to 1 => 100 % (A)
 
 
 ## Q2 Reactivity
@@ -87,7 +87,7 @@ TS01 | Simple data search and single download | TC101 -> TC201 -> TC301
 
 then from the [Test Results](https://github.com/esa-cdab/cdab-testsuite/wiki/Test-Results-Description) file extract the following metrics:
 
-QoE | Test Cases | Metric | uom | better | satisfaction |frustration | weigth
+QoE | Test Cases | Metric | uom | better | satisfaction |frustration | weight
 ----|------------|--------|-----|--------|--------------|------------|-------
 Q2 | TC101 | avgResponseTime  | ms | low | 500  |2000 | 0.40
 Q2 | TC101 | peakResponseTime | ms | low | 1000 |4000 | 0.20
@@ -97,13 +97,13 @@ Q2 | TC101 | errorRate        | %  | low | 1    |10   | 0.40
 
 For example in case of **scihub** target, after the computaton you will end up to a partial output like the following table:
 
-Target Site | Apdex/Metric | weigth | Apdex/Metric Value | Satisfied Counts | Tolerating Counts | Total Counts
+Target Site | Apdex/Metric | weight | Apdex/Metric Value | Satisfied Counts | Tolerating Counts | Total Counts
 ------------|--------------|--------|--------------------|------------------|-------------------|-------------
 scihub | apdex_avgResponseTime | 0.40 | 0.82 | 425 | 226 | 653
 scihub | apdex_peakResponseTime| 0.20 | 0.96 | 607 |  44 | 653
 scihub | apdex_errorRate       | 0.40 | 1.00 | 653 |   0 | 653
 
-the Q2 value for scihub will be the weigthed average of such schema leading to 0.92 => 92 % (A)
+the Q2 value for scihub will be the weighted average of such schema leading to 0.92 => 92 % (A)
 
 
 ## Q3 Discovery
@@ -132,7 +132,7 @@ TS09 | Simple search and download of data by GUI | TC209 -> TC309
 
 then from the [Test Results](https://github.com/esa-cdab/cdab-testsuite/wiki/Test-Results-Description) file extract the following metrics:
 
-QoE | Test Cases | Metric | uom | better | satisfaction |frustration | weigth
+QoE | Test Cases | Metric | uom | better | satisfaction |frustration | weight
 ----|------------|--------|-----|--------|--------------|------------|-------
 Q3 | TC201,TC202,TC203,TC204,TC209 | avgResponseTime  | ms | low |  5000 | 20000 | 0.30
 Q3 | TC201,TC202,TC203,TC204,TC209 | peakResponseTime | ms | low | 10000 | 40000 | 0.10
@@ -143,14 +143,14 @@ Q3 | TC201,TC202,TC203,TC204 	   | resultsErrorRate | %  | low |     1 |    30 |
 
 For example in case of **scihub** target, after the computaton you will end up to a partial output like the following table:
 
-Target Site | Apdex/Metric | weigth | Apdex/Metric Value | Satisfied Counts | Tolerating Counts | Total Counts
+Target Site | Apdex/Metric | weight | Apdex/Metric Value | Satisfied Counts | Tolerating Counts | Total Counts
 ------------|--------------|--------|--------------------|------------------|-------------------|-------------
 scihub | apdex_avgResponseTime  | 0.30 | 0.81 | 757  | 174 | 1048
 scihub | apdex_peakResponseTime | 0.10 | 0.83 | 770  | 204 | 1048
 scihub | apdex_errorRate        | 0.30 | 0.96 | 1007 | 0   | 1048
 scihub | apdex_resultsErrorRate | 0.30 | 0.92 | 907  | 122 | 1048
 
-the Q3 value for scihub will be the weigthed average of such schema leading to 0.89 => 89 % (B)
+the Q3 value for scihub will be the weighted average of such schema leading to 0.89 => 89 % (B)
 
 
 ## Q4 Download
@@ -182,7 +182,7 @@ TS09 | Simple search and download of data by GUI | TC209 -> TC309
 
 then from the [Test Results](https://github.com/esa-cdab/cdab-testsuite/wiki/Test-Results-Description) file extract the following metrics:
 
-QoE | Test Cases | Metric | uom | better | satisfaction |frustration | weigth
+QoE | Test Cases | Metric | uom | better | satisfaction |frustration | weight
 ----|------------|--------|-----|--------|--------------|------------|-------
 Q4 | TC301,TC302,TC303,TC309 | avgResponseTime     | ms           | low  | 500     | 2000    | 0.10
 Q4 | TC301,TC302,TC303,TC309 | peakResponseTime    | ms           | low  | 1000    | 4000    | 0.05
@@ -192,7 +192,7 @@ Q4 | TC304,TC804 	   		 | Q41_score           | %      	  | low  | -       | -  
 
 and Q41_score is computed according to the above formula and the following metrics:
 
-QoE | Test Cases | Metric | uom | better | satisfaction |frustration | weigth
+QoE | Test Cases | Metric | uom | better | satisfaction |frustration | weight
 ----|------------|--------|-----|--------|--------------|------------|-------
 Q41_score | TC304 | offlineDataAvailabilityLatency  | seconds | low  | 3600    | 86400   | -
 Q41_score | TC804 | dataCoverageOnline | %      | low  | -    | -       | -
@@ -204,7 +204,7 @@ The final value is computed as the average of the values obtained from the singl
 
 For example in case of **scihub** target, after the computaton you will end up to a partial output like the following table:
 
-Target Site | Apdex/Metric | weigth | Apdex/Metric Value | Satisfied Counts | Tolerating Counts | Total Counts
+Target Site | Apdex/Metric | weight | Apdex/Metric Value | Satisfied Counts | Tolerating Counts | Total Counts
 ------------|--------------|--------|--------------------|------------------|-------------------|-------------
 scihub | apdex_avgResponseTime  | 0.10 | 0.90 | 863  | 151 | 1048
 scihub | apdex_peakResponseTime | 0.05 | 0.95 | 966  | 60  | 1048
@@ -212,7 +212,7 @@ scihub | apdex_errorRate        | 0.20 | 1.00 | 1045 | 0   | 1048
 scihub | apdex_throughput       | 0.50 | 0.66 | 446  | 485 | 1048
 scihub | Q41_score  			| 0.15 | 0.92 | -    | -   | -
 
-the Q4 value for scihub will be the weigthed average of such schema leading to 0.80 => 80 % (B)
+the Q4 value for scihub will be the weighted average of such schema leading to 0.80 => 80 % (B)
 
 
 ## Q5 Cloud Computing
@@ -247,7 +247,7 @@ TS13 | Cloud services simple local data search, download and simple processing o
 
 then from the [Test Results](https://github.com/esa-cdab/cdab-testsuite/wiki/Test-Results-Description) file extract the following metrics:
 
-QoE | Test Cases | Metric | uom | better | satisfaction |frustration | weigth
+QoE | Test Cases | Metric | uom | better | satisfaction |frustration | weight
 ----|------------|--------|-----|--------|--------------|------------|-------
 Q5  | TC411,TC412,TC413 | avgProvisioningLatency  | ms           | low   | 60000   | 90000   | 0.10
 Q5  | TC411,TC412,TC413 | cost_score              | %            | high  | -       | -       | 0.10
@@ -267,11 +267,11 @@ Q54 | TC4*,TC311,TC312  | throughput              | bytes/second | high  | 16000
 
 For example in case of **onda** target, after the computaton you will end up to a partial output like the following table:
 
-Target Site | Apdex/Metric | weigth | Apdex/Metric Value | Satisfied Counts | Tolerating Counts | Total Counts
+Target Site | Apdex/Metric | weight | Apdex/Metric Value | Satisfied Counts | Tolerating Counts | Total Counts
 ------------|--------------|--------|--------------------|------------------|-------------------|-------------
 onda | apdex_avgProvisioningLatency | 0.10 | 0.86 | 327 | 76 | 423
 onda | cost_score                   | 0.10 | 0.91 | - | - | 423
 onda | Q53_score                    | 0.40 | 0.85 | 974 | 155 | 1255
 onda | Q54_score                    | 0.40 | 0.80 | 837 | 340 | 1260
 
-the Q5 value for onda will be the weigthed average of such schema leading to 0.84 => 84 % (B)
+the Q5 value for onda will be the weighted average of such schema leading to 0.84 => 84 % (B)
