@@ -134,10 +134,10 @@ then from the [Test Results](https://github.com/esa-cdab/cdab-testsuite/wiki/Tes
 
 QoE | Test Cases | Metric | uom | better | satisfaction |frustration | weight
 ----|------------|--------|-----|--------|--------------|------------|-------
-Q3 | TC201,TC202,TC203,TC204,TC209 | avgResponseTime  | ms | low |  5000 | 20000 | 0.30
-Q3 | TC201,TC202,TC203,TC204,TC209 | peakResponseTime | ms | low | 10000 | 40000 | 0.10
-Q3 | TC201,TC202,TC203,TC204,TC209 | errorRate        | %  | low |     1 |    10 | 0.30
-Q3 | TC201,TC202,TC203,TC204 	   | resultsErrorRate | %  | low |     1 |    30 | 0.30
+Q3 | TC201,TC202,TC203,TC204,TC209 | avgResponseTime  | ms | low |  2500 | 10000 | 0.30
+Q3 | TC201,TC202,TC203,TC204,TC209 | peakResponseTime | ms | low |  5000 | 20000 | 0.10
+Q3 | TC201,TC202,TC203,TC204,TC209 | errorRate        | %  | low |     1 |     5 | 0.30
+Q3 | TC201,TC202,TC203,TC204 	   | resultsErrorRate | %  | low |     1 |    15 | 0.30
 
 * Compute the apdex value for all the above metrics according to the frustration and satisaction thresholds defined above and the method described in [QoE Indicators Description](QoE-Indicators-Description).
 
@@ -253,10 +253,10 @@ Q5  | TC411,TC412,TC413 | avgProvisioningLatency  | ms           | low   | 60000
 Q5  | TC411,TC412,TC413 | cost_score              | %            | high  | -       | -       | 0.10
 Q5  | -                 | Q53_score               | %            | high  | -       | -       | 0.40
 Q5  | -                 | Q54_score               | %            | high  | -       | -       | 0.40
-Q53 | TC4*,TC211,TC212  | avgResponseTime         | ms           | low   | 5000    | 20000   | 0.30
-Q53 | TC4*,TC211,TC212  | peakResponseTime        | ms           | low   | 10000   | 40000   | 0.10
-Q53 | TC4*,TC211,TC212  | errorRate               | %            | low   | 1       | 10      | 0.30
-Q53 | TC4*,TC211,TC212  | resultsErrorRate        | %            | low   | 1       | 30      | 0.30
+Q53 | TC4*,TC211,TC212  | avgResponseTime         | ms           | low   | 2500    | 10000   | 0.30
+Q53 | TC4*,TC211,TC212  | peakResponseTime        | ms           | low   | 5000    | 20000   | 0.10
+Q53 | TC4*,TC211,TC212  | errorRate               | %            | low   | 1       |  5      | 0.30
+Q53 | TC4*,TC211,TC212  | resultsErrorRate        | %            | low   | 1       | 15      | 0.30
 Q54 | TC4*,TC311,TC312  | avgResponseTime         | ms           | low   | 500     | 2000    | 0.20
 Q54 | TC4*,TC311,TC312  | peakResponseTime        | ms           | low   | 1000    | 4000    | 0.10
 Q54 | TC4*,TC311,TC312  | errorRate               | %            | low   | 1       | 10      | 0.20
